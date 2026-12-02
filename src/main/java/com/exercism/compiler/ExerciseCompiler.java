@@ -17,8 +17,12 @@ import java.util.Set;
 public class ExerciseCompiler implements Closeable, Flushable {
     // The native javac is built when the Docker image is built (see bin/build-native-javac.sh).
     // It compiles against the Java API of the release given here, read from lib/ct.sym.
-    private static final Path NATIVE_JAVAC_HOME = Path.of("/opt/test-runner/native-javac");
-    private static final Path NATIVE_JAVAC = NATIVE_JAVAC_HOME.resolve("javac");
+    //
+    // Set NATIVE_JAVAC_PATH to the native javac executable to use one in another place, such
+    // as a local build when running without the container. The executable's folder must hold
+    // lib/ct.sym. If the file is missing or fails, the JVM's own javac compiles the files.
+    private static final String NATIVE_JAVAC_PATH_VARIABLE = "NATIVE_JAVAC_PATH";
+    private static final Path DEFAULT_NATIVE_JAVAC = Path.of("/opt/test-runner/native-javac/javac");
     private static final String NATIVE_JAVAC_RELEASE = "25";
 
     private final JavaCompiler compiler;
@@ -62,13 +66,15 @@ public class ExerciseCompiler implements Closeable, Flushable {
     }
 
     private Process startNativeCompilation() {
-        if (!Files.isExecutable(NATIVE_JAVAC)) {
+        var nativeJavac = nativeJavacPath();
+        if (!Files.isExecutable(nativeJavac)) {
             return null;
         }
+        var nativeJavacHome = nativeJavac.toAbsolutePath().getParent();
 
         var command = new ArrayList<>(List.of(
-                NATIVE_JAVAC.toString(),
-                "-Djava.home=" + NATIVE_JAVAC_HOME,
+                nativeJavac.toString(),
+                "-Djava.home=" + nativeJavacHome,
                 "--release", NATIVE_JAVAC_RELEASE,
                 "-classpath", System.getProperty("java.class.path"),
                 "-d", outputDir.toString()));
@@ -84,6 +90,14 @@ public class ExerciseCompiler implements Closeable, Flushable {
         } catch (IOException e) {
             return null;
         }
+    }
+
+    private static Path nativeJavacPath() {
+        var configured = System.getenv(NATIVE_JAVAC_PATH_VARIABLE);
+        if (configured == null || configured.isBlank()) {
+            return DEFAULT_NATIVE_JAVAC;
+        }
+        return Path.of(configured);
     }
 
     private boolean nativeCompilationSucceeded() {
