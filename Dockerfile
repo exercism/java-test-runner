@@ -23,5 +23,6 @@ RUN sh bin/create-aot-cache.sh
 # The native javac is added after the AOT cache is created. That way the training run
 # compiles inside the JVM, and the cache holds javac's classes for runs that fall back to it.
 COPY --from=native-javac /native-javac native-javac
+ENV NATIVE_JAVAC_PATH=/opt/test-runner/native-javac/javac
 
 ENTRYPOINT ["sh", "/opt/test-runner/bin/run.sh"]

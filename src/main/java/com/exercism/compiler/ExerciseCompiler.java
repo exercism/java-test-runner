@@ -18,11 +18,10 @@ public class ExerciseCompiler implements Closeable, Flushable {
     // The native javac is built when the Docker image is built (see bin/build-native-javac.sh).
     // It compiles against the Java API of the release given here, read from lib/ct.sym.
     //
-    // Set NATIVE_JAVAC_PATH to the native javac executable to use one in another place, such
-    // as a local build when running without the container. The executable's folder must hold
-    // lib/ct.sym. If the file is missing or fails, the JVM's own javac compiles the files.
+    // Set NATIVE_JAVAC_PATH to the native javac executable. The Dockerfile sets it for the
+    // image. When it is unset, or the file is missing or fails, the JVM's own javac compiles
+    // the files. The executable's folder must hold lib/ct.sym.
     private static final String NATIVE_JAVAC_PATH_VARIABLE = "NATIVE_JAVAC_PATH";
-    private static final Path DEFAULT_NATIVE_JAVAC = Path.of("/opt/test-runner/native-javac/javac");
     private static final String NATIVE_JAVAC_RELEASE = "25";
 
     private final JavaCompiler compiler;
@@ -67,7 +66,7 @@ public class ExerciseCompiler implements Closeable, Flushable {
 
     private Process startNativeCompilation() {
         var nativeJavac = nativeJavacPath();
-        if (!Files.isExecutable(nativeJavac)) {
+        if (nativeJavac == null || !Files.isExecutable(nativeJavac)) {
             return null;
         }
         var nativeJavacHome = nativeJavac.toAbsolutePath().getParent();
@@ -95,7 +94,7 @@ public class ExerciseCompiler implements Closeable, Flushable {
     private static Path nativeJavacPath() {
         var configured = System.getenv(NATIVE_JAVAC_PATH_VARIABLE);
         if (configured == null || configured.isBlank()) {
-            return DEFAULT_NATIVE_JAVAC;
+            return null;
         }
         return Path.of(configured);
     }
