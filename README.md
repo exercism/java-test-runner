@@ -13,6 +13,12 @@ To run the tests of an arbitrary exercise, do the following:
 
 Once the test runner has finished, its results will be written to `<output-dir>/results.json`.
 
+## Use a native javac
+
+The test runner compiles solutions with a native javac when the `NATIVE_JAVAC_PATH` environment variable holds the path of the executable. The Docker image sets it to `/opt/test-runner/native-javac/javac` (see `bin/build-native-javac.sh`).
+To use a native javac when running without Docker, set the variable to the path of your build. The `lib/ct.sym` file must be in the `lib` folder next to the executable.
+If the variable is unset, the file is missing or the native javac fails, the test runner compiles with the JVM's own javac.
+
 ## Run the test runner on an exercise using Docker
 
 _This script is provided for testing purposes, as it mimics how test runners run in Exercism's production environment._
