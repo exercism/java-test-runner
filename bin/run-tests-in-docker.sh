@@ -12,8 +12,10 @@
 # Example:
 # ./bin/run-tests-in-docker.sh
 
-# Build the Docker image
-docker build --rm -t exercism/java-test-runner .
+if [ "${SKIP_DOCKER_BUILD:-false}" != "true" ]; then
+    # Build the Docker image
+    docker build --rm -t exercism/java-test-runner .
+fi
 
 # Run the Docker image using the settings mimicking the production environment
 docker run \
