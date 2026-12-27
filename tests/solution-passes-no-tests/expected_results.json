@@ -46,5 +46,7 @@
     "status" : "fail",
     "message" : "Message: \nExpecting value to be false but was true\nException: org.opentest4j.AssertionFailedError: \nExpecting value to be false but was true\n\tat java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:LINE)\n\tat java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:LINE)\n\tat LeapTest.testYearDivBy200NotDivBy400InCommonYear(LeapTest.java:LINE)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:LINE)\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:LINE)\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:LINE)\n"
   } ],
-  "version" : 3
+  "features" : {
+    "tests" : [ "results_per_test", "task_ids" ]
+  }
 }

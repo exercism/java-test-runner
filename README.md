@@ -2,7 +2,7 @@
 
 An [Exercism test runner][test-runner-docs] automatically verifies if a submission passes all the tests.
 
-This repository contains the Java test runner, which implements the V3 spec of the [test runner interface][test-runner-interface-docs].
+This repository contains the Java test runner, which implements the [test runner interface][test-runner-interface-docs].
 
 ## Run the test runner
 
@@ -12,6 +12,22 @@ To run the tests of an arbitrary exercise, do the following:
 2. Run `./bin/run.sh <exercise-slug> <solution-dir> <output-dir>`
 
 Once the test runner has finished, its results will be written to `<output-dir>/results.json`.
+
+## Features
+
+Every `results.json` has a `features` key, which lists the features supported by this test runner.
+It takes the place of the `version` key.
+
+```json
+"features": {
+  "tests": ["results_per_test", "task_ids"]
+}
+```
+
+| Feature | Meaning |
+|---|---|
+| `tests.results_per_test` | `results.json` has a result for each test. |
+| `tests.task_ids` | `results.json` links tests to tasks via `task_id`. |
 
 ## Use a native javac
 
