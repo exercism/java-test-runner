@@ -39,5 +39,7 @@
     "test_code" : "@Test\npublic void testYearDivBy200NotDivBy400InCommonYear() {\n    assertThat(leap.isLeapYear(1800)).isFalse();\n}",
     "status" : "pass"
   } ],
-  "version" : 3
+  "features" : {
+    "tests" : [ "results_per_test", "task_ids" ]
+  }
 }

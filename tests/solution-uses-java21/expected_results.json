@@ -37,5 +37,7 @@
     "test_code" : "@Test\npublic void testExample() {\n    DoublyLinkedList<String> list = new DoublyLinkedList<>();\n    list.push(\"ten\");\n    list.push(\"twenty\");\n    assertThat(list.pop()).isEqualTo(\"twenty\");\n    list.push(\"thirty\");\n    assertThat(list.shift()).isEqualTo(\"ten\");\n    list.unshift(\"forty\");\n    list.push(\"fifty\");\n    assertThat(list.shift()).isEqualTo(\"forty\");\n    assertThat(list.pop()).isEqualTo(\"fifty\");\n    assertThat(list.shift()).isEqualTo(\"thirty\");\n}",
     "status" : "pass"
   } ],
-  "version" : 3
+  "features" : {
+    "tests" : [ "results_per_test", "task_ids" ]
+  }
 }
